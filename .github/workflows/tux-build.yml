@@ -1,0 +1,16 @@
+name: TUX 원격지원 Windows 빌드
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "tux-latest"
+      windows-only: true
