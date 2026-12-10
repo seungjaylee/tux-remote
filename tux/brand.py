@@ -28,6 +28,9 @@ def sub_once(text: str, pattern: str, repl: str, label: str) -> str:
 
 
 def main() -> None:
+    # Windows 빌드 서버 콘솔에서 한글 출력 오류 방지
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
     server = os.environ.get("TUX_SERVER", DEFAULT_SERVER).strip()
     key = os.environ.get("TUX_PUB_KEY", DEFAULT_PUB_KEY).strip()
     app = os.environ.get("TUX_APP_NAME", "TUXRemote").strip()
